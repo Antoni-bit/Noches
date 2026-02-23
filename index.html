@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Mensaje Especial</title>
+    <style>
+        body {
+            margin: 0;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(45deg, pink, purple, red);
+            background-size: 400% 400%;
+            animation: fondo 6s infinite alternate;
+            font-family: Arial, sans-serif;
+        }
+
+        h1 {
+            font-size: 60px;
+            color: white;
+            text-align: center;
+            animation: latido 1s infinite, colorTexto 3s infinite;
+        }
+
+        @keyframes latido {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.2); }
+            100% { transform: scale(1); }
+        }
+
+        @keyframes colorTexto {
+            0% { color: white; }
+            25% { color: yellow; }
+            50% { color: cyan; }
+            75% { color: lime; }
+            100% { color: white; }
+        }
+
+        @keyframes fondo {
+            0% { background-position: left; }
+            100% { background-position: right; }
+        }
+    </style>
+</head>
+<body>
+    <h1>😂 Busca otra excusa Iveth 😂</h1>
+</body>
+</html>
