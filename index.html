@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Buenas Noches Iveth</title>
+
+<style>
+body{
+    margin:0;
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    flex-direction:column;
+    background:linear-gradient(135deg,#0f2027,#203a43,#2c5364);
+    overflow:hidden;
+    font-family:Arial, Helvetica, sans-serif;
+}
+
+h1{
+    font-size:60px;
+    color:white;
+    border-right:4px solid white;
+    white-space:nowrap;
+    overflow:hidden;
+    width:0;
+    animation: escribir 4s steps(22) forwards,
+               cursor 0.7s infinite;
+    text-shadow:0 0 10px #fff,
+                0 0 20px #ff00ff,
+                0 0 30px #00ffff;
+}
+
+@keyframes escribir{
+    from{width:0;}
+    to{width:100%;}
+}
+
+@keyframes cursor{
+    50%{border-color:transparent;}
+}
+
+/* Estrellas */
+.estrella{
+    position:absolute;
+    width:4px;
+    height:4px;
+    background:white;
+    border-radius:50%;
+    animation: parpadear 2s infinite ease-in-out;
+}
+
+@keyframes parpadear{
+    0%,100%{opacity:0.2;}
+    50%{opacity:1;}
+}
+
+/* Botón */
+button{
+    margin-top:30px;
+    padding:10px 20px;
+    font-size:18px;
+    border:none;
+    border-radius:25px;
+    cursor:pointer;
+    background:#ff00cc;
+    color:white;
+    box-shadow:0 0 15px #ff00cc;
+    transition:0.3s;
+}
+
+button:hover{
+    background:#00ffff;
+    box-shadow:0 0 20px #00ffff;
+}
+</style>
+</head>
+
+<body>
+
+<h1>🌙 Buenas noches Iveth 💖</h1>
+
+<button onclick="activarMusica()">🎵 Activar Música</button>
+
+<audio id="musica" loop>
+    <!-- Puedes cambiar este enlace por otra canción si quieres -->
+    <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+// Crear estrellas
+for(let i=0;i<60;i++){
+    let estrella=document.createElement("div");
+    estrella.classList.add("estrella");
+    estrella.style.top=Math.random()*window.innerHeight+"px";
+    estrella.style.left=Math.random()*window.innerWidth+"px";
+    estrella.style.animationDuration=(Math.random()*3+1)+"s";
+    document.body.appendChild(estrella);
+}
+
+// Activar música
+function activarMusica(){
+    document.getElementById("musica").play();
+}
+</script>
+
+</body>
+</html>
